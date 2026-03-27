@@ -182,6 +182,10 @@ Sys::Sys(int id,
             // currently do nothing
             this->storage_mem = mem;
         }
+        else if (loc == MemoryLocationType::HBF_MEMORY) {
+            this->hbf_mem = mem;
+            this->hbf_mem->set_sys(id, this);
+        }
         else {
             std::cout << "location type " << (int)loc << std::endl;
             sys_panic("Unsupported memory location type");
@@ -1618,3 +1622,4 @@ int Sys::sim_recv(Tick delay,
     return 1;
 }
 }  // namespace AstraSim
+

@@ -15,7 +15,8 @@ enum class MemoryLocationType : uint8_t {
   LOCAL_MEMORY = 1,
   REMOTE_MEMORY = 2,
   CXL_MEMORY = 3,
-  STORAGE_MEMORY = 4
+  STORAGE_MEMORY = 4,
+  HBF_MEMORY = 5
 };
 
 class Sys;
@@ -34,3 +35,4 @@ class AstraMemoryAPI {
 }  // namespace AstraSim
 
 #endif /* __ASTRA_MEMORY_API_HH__ */
+

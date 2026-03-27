@@ -234,6 +234,10 @@ void Workload::issue_mem(shared_ptr<Chakra::ETFeederNode> node) {
             // storage memory access
             sys->storage_mem->issue(node->tensor_size(), wlhd);
             break;
+        case MemoryLocationType::HBF_MEMORY:
+            // HBF memory access
+            sys->hbf_mem->issue(node->tensor_size(), wlhd);
+            break;
         case MemoryLocationType::INVALID_MEMORY:
         default:
             // invalid memory access
@@ -567,3 +571,4 @@ void Workload::report() {
         ->info("sys[{}] iteration {} finished, {} cycles, exposed communication {} cycles.",
                sys->id, iteration, curr_tick, curr_tick - hw_resource->tics_gpu_ops);
 }
+
